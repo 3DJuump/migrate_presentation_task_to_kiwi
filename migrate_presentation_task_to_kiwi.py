@@ -143,7 +143,9 @@ def migrate(dataToMigrate, targetPrj, dictThumbNails, resizeMode):
 						"x": 0,
 						"y": 0,
 						"context": context_str,
-						"originalSize": [xSize, ySize],
+						# originalSize must be in pixels (Kiwi uses it as the re-render
+						# thumbnailSize during migration), not in frustum world units
+						"originalSize": [slideWidth, slideHeight],
 					}
 				}
 			}
